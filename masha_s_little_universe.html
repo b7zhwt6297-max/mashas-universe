@@ -1,0 +1,624 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Masha&#39;s Little Universe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="92d4bffabb7ba0f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB0CC',
+        'on-primary': '#640038',
+        'primary-container': '#B84A7A',
+        'on-primary-container': '#FFF4F6',
+        'secondary': '#F1BF64',
+        'on-secondary': '#422C00',
+        'secondary-container': '#7D5800',
+        'on-secondary-container': '#FFD284',
+        'tertiary': '#87DA76',
+        'on-tertiary': '#003A02',
+        'background': '#18101E',
+        'on-background': '#ECDEF2',
+        'surface': '#18101E',
+        'surface-dim': '#130B19',
+        'surface-bright': '#3F3645',
+        'surface-container-lowest': '#130B19',
+        'surface-container-low': '#201826',
+        'surface-container': '#251C2B',
+        'surface-container-high': '#2F2735',
+        'surface-container-highest': '#3A3141',
+        'on-surface': '#ECDEF2',
+        'surface-variant': '#544248',
+        'on-surface-variant': '#DAC0C7',
+        'outline': '#A28B91',
+        'outline-variant': '#544248',
+        'polaroid': '#FFF7F2',
+        'on-polaroid': '#201826',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..700&amp;family=Poppins:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .star-twinkle {
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .star-twinkle, .float-slow { animation: none; }
+    }
+    dialog::backdrop {
+      background: rgba(19, 11, 25, 0.88);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] relative overflow-x-hidden pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Starfield Layer -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute top-12 left-8 w-1.5 h-1.5 rounded-full bg-secondary star-twinkle"></div>
+      <div class="absolute top-28 right-10 w-2 h-2 rounded-full bg-primary star-twinkle" style="animation-delay: 0.8s;"></div>
+      <div class="absolute top-56 left-16 w-1 h-1 rounded-full bg-on-surface star-twinkle" style="animation-delay: 1.5s;"></div>
+      <div class="absolute top-80 right-16 w-1.5 h-1.5 rounded-full bg-secondary star-twinkle" style="animation-delay: 2.1s;"></div>
+      <div class="absolute bottom-48 left-10 w-1.5 h-1.5 rounded-full bg-primary star-twinkle" style="animation-delay: 1.2s;"></div>
+      <div class="absolute bottom-32 right-12 w-1 h-1 rounded-full bg-secondary star-twinkle" style="animation-delay: 0.4s;"></div>
+    </div>
+
+    <!-- Top Universe Header -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-secondary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bedtime</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary tracking-widest">MASHA&#39;S UNIVERSE</span>
+      </div>
+      <button type="button" id="wish-header-btn" aria-label="Send birthday sparkle" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-primary border border-outline-variant transition-transform duration-state-change ease-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      </button>
+    </header>
+
+    <main class="relative z-10 flex flex-col gap-section">
+
+      <!-- HERO: Opening Constellation -->
+      <section id="intro" class="px-page-margin pt-gutter-md flex flex-col items-center text-center gap-gutter-lg">
+        <div class="relative w-32 h-32 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center shadow-2xl float-slow">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8kBErEP9maY9pzDwFk7Rr6zNzyO-ZIVjTLynCUNwnhhj58nzssAB2mbig88QU9F56xLH1U7DaKGDAFGKPLkolj-qNvfL4UVVfKWKP988vawQxyBx6Xwdtglc3P0ADwTpykn44vDCkBJDWF9KDf64uMJvOAM03VNM_OR7YftVl6_Nf5-T1Vw5iAY_MDBuTb5avueQ79lxmWRz8TUSz1PFgdMY0v21XyJINRpm0VYw0bbaKn-sqna7K2g" alt="Masha standing in front of a glowing moon" class="w-28 h-28 rounded-full object-cover object-top" data-stitch-original-src="1bcab00dcdd36202===../../uploads/img_7033-1ac18e.jpg">
+          <span class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cake</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-sm max-w-prose">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">HAPPY BIRTHDAY, MY LOVE</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">Welcome to Masha’s Little Universe</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">I built a tiny corner of the sky just for you—full of your goofy laughs, your prettiest smiles, and every favorite memory of us.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <a href="#silly" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change active:scale-95">
+            <span data-design-text-token="label-lg">Begin the Journey</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1: THE SILLY SCRAPBOOK -->
+      <section id="silly" class="px-page-margin flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">CHAPTER 01 · THE SILLY SCRAPBOOK</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">My Favorite Kind of Chaos</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Tap any Polaroid to zoom in—because your goofy side is half the reason I fell so hard.</p>
+        </header>
+
+        <!-- Staggered 2-Column Polaroid Grid (All 10 Silly Photos) -->
+        <div class="grid grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Silly 1 -->
+            <div role="button" tabindex="0" data-photo-index="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl -rotate-2 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEECF412y8RcsJZRDlr51q6vhMD5xbDDf0Qt1_1J7nRsZqlh7s1jYN6q50dBdhgET1PGxcgMdqt43ZWOsDKD_-YGfdMPdWDyjAedb08TPofhECz3xrxBJMgYLXXV8dCrlwXPKo20MTwBzORyIR597y3PDVvaEkjxs0qtk22wdE0excgFvRG3REQo9kVk-_tpRRV2j5khA_m7KOUPXS2zM-KhTalnBoRrOkATSsEl2yBxLNfJHQ6eIXdDc" alt="Masha squishing her cheeks" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="fb9b3d8020362dec===../../uploads/img_8927-8e075f.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Squishing your own cheeks for me</p>
+            </div>
+            <!-- Silly 3 -->
+            <div role="button" tabindex="0" data-photo-index="2" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl rotate-1 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT8-FWlAenlO8-9sDZzGmuYvnyNRAe_8J7RyPCx99FQm586fhvBh0vpGt3p7V5zR3rmLP4jhOuB8UJwDCTMAZwI9EbXAF2ke3-mn17wbxC18JN_wTtCSZaOoXF8W4ggbCaZPQ1kGv8XO2cTj2gaAj2g3uG_61Udjjf7J94xA3Ao5H55AlpMU8UJB20RwJHy0ktFvrUDe2ni80Qc4Or7RnUQM2DOpbhNvUPIWQ1JpdzK8YF6-OqNsiPuqM" alt="Masha car selfie smile" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="2649f2eb8b835dcc===../../uploads/img_9240-099c27.png">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Sneaky car-selfie energy</p>
+            </div>
+            <!-- Silly 5 -->
+            <div role="button" tabindex="0" data-photo-index="4" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl -rotate-1 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY77525hkPZPj6ux4BB_Sd2WjzUe3nRKadsSqo6Gc2urzQwqJ9FX_7cZMLUUjGc_MsxLDVPHj4OozQYzR05-SK0I-Z7FDVrLq0jNXLABgqd6Ky7ggZQjgFadCFxLiVDOmbqkJGr0z3DUKRgX_5QuwaL4imqA23nNB9o86PZif6We8BJQEhtbBygHqz_H4aQ2FYjciI93IKUfAgRsCQ2dqU3_GP7j70I7bRQRxwdAksW5vureMcxXs_wA" alt="Masha with funny braids filter" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="6558c1b735c43ab3===../../uploads/img_6939-5d84f2.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">The iconic braids &amp; goatee era</p>
+            </div>
+            <!-- Silly 7 -->
+            <div role="button" tabindex="0" data-photo-index="6" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl rotate-2 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoHCbTCHDPsPDbst5J39NpqISrY3FLd8fyeXy9Vy00HSS_FgPu0_mInuuYmsty4Z8eG-7t4bdziV-laQFw8plAMqb6ccC0-UuXds-jNP9zrA1L87dF_bmuSaY2CS23aZqJrEN75Dxk9lPJaly0TXmmvBaWcpQinQJM92xtmwucBokd3Ngt-vPM3OZqnsH-kr8M7DKllZ8TCk0DTBHkofiVkiqh44_Jlp8uwYQb1qrJeqdip3zkySpdFXo" alt="Masha caught mid-sip" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="a46210bc9421ef23===../../uploads/img_8539-c6e9e2.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Caught mid-sip, zero regrets</p>
+            </div>
+            <!-- Silly 9 -->
+            <div role="button" tabindex="0" data-photo-index="8" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl -rotate-2 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9DMEDS50Xtvo45TMBgPyUFLThpAAB_OBexn2s1gAmo-G1IfU3fuYVPFmTDR8Md_ogMESErvq7imtgIGpUMdHang7kOS-UBQUcQyWF5xEzQU13yeRwGo5Vdt51FqRvqzCzKseTOgVDH_xWOpiI_OFP_KT0sxwN1-i6AxRgZCA5vO8txA6jSnhuo5Pwkq0G9_1B6KaQ68MrRsW4Z-_F4Zked8TMRglf4Ux7yE8u89PEy8nNQu46SBoPwtA" alt="Masha with alien emoji filter" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="e6156e47966f2089===../../uploads/img_4510-5d5fa1.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Alien mode (head pats required)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md pt-gutter-lg">
+            <!-- Silly 2 -->
+            <div role="button" tabindex="0" data-photo-index="1" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl rotate-2 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6_qY6cT89ZLlTIcUfUba9LWT2obr_0lZXdwKKZp2i0mEPQjTf_l4P3YVlZw1bppPrWIKb23_xDjy247-0Lc85COYyvSSIe_fdTEaxPq4aOzkiIIDHEMfGR9e78ecThH77HPkdkWD_jO6nLYcBYK8FKIw1GWt207thZ03D9MzBsqoFUVW5d3AO078QLVM9_3Xfum76hqD2ZZ191qTdD05Z6Qfcbv5BJiXb09JmDmlHACrkEFpp6g9PadU" alt="Masha sticking tongue out in cream hoodie" class="w-full aspect-[3/4] rounded-sm object-cover object-top" loading="lazy" data-stitch-original-src="506fe4d8d40b6bd2===../../uploads/img_9225-78a9cd.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Misty morning + maximum sass</p>
+            </div>
+            <!-- Silly 4 -->
+            <div role="button" tabindex="0" data-photo-index="3" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl -rotate-1 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcbael3npM5odY-ez107rO5MvbFfheracJ0oyhSOEzKMVFJfhZlVG3u43c347-csko_HFhPXkKd9HZaod3_Ts9tmliVeiIpV051lfBlYkrzAW3jpp5div_m9Oz_YaO3xD7uAT2rebGDFnoOsJHVV_xIDIjxXxL9IvMBvpGpj8NTAnCkNRvloGcGLiNkieoMySOgKo0wE9EP0ahTcQBV4EbcriGEEVUk8qJzrtGR4Y1nCzvLcAUokkg61k" alt="Masha with pink hearts filter" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="e517873817c91f6b===../../uploads/img_9241-8b4544.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Floating hearts daydream</p>
+            </div>
+            <!-- Silly 6 -->
+            <div role="button" tabindex="0" data-photo-index="5" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl rotate-1 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjBRacM0RP2Ax1Gy9Bayp2K3BoZzRoNTOqZNF8OmCwb_DeKoGZL9laP0CWF87IWw0QRC_LCHKEAYEJaNdOP9aafpweHG9pF_AMSo8aClfBnmJ-2sIREfKyUc1_JtWpiElVM5FoZ63x9QObeTl2jrRCZuONGUjoIoESJAKTA_j1mhvNN_LukEuBj6nE6r9pgqEEMUZ-oZOXwAANF0W9HuKpsZw1yOrnxNfl6eAOkmsqp3-EWT0lfXlw-w" alt="Masha smiling in front of star wall" class="w-full aspect-[3/4] rounded-sm object-cover object-top" loading="lazy" data-stitch-original-src="809f3e44acd2681b===../../uploads/img_6990-b6d3a4.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Biggest grin in front of the stars</p>
+            </div>
+            <!-- Silly 8 -->
+            <div role="button" tabindex="0" data-photo-index="7" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl -rotate-2 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0wsjNVScQXx3Iq21HA47GsXJTaRfmJBXlyvvBX3QgfsoeGRCaAk4zSU6cmT1kqZt3oq6qJjHTeL_U1R-aAiyEYULM3lxnW3MEl6N1Xm8wLoJkDqWoA6EWhZsN21mFCRisKFn-MEKg0e08FgidRoPdxw96kE4YthKfIrpIMIwN2z7UmQ82LbfFC0OPuREGhfAPbexLsQ-6K-yMxgeWQoJNLc7A149FiBQg6Y6y-6sFUc-HijWX4Y2X2Q" alt="Masha 0.5x close-up angle" class="w-full aspect-[3/4] rounded-sm object-cover object-center" loading="lazy" data-stitch-original-src="7e5be0027b67b7cf===../../uploads/img_4957-3ab93e.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">0.5x angle &amp; still adorable</p>
+            </div>
+            <!-- Silly 10 -->
+            <div role="button" tabindex="0" data-photo-index="9" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="photo-card rounded-md bg-polaroid text-on-polaroid p-gutter-sm pb-gutter-md shadow-xl rotate-1 transition-transform duration-state-change ease-state-change active:scale-95 cursor-pointer flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpB3X7UnT4eSS5iI0UZMyKFWPkn_L8tgWWtC6Pjk-s2_yXNrLkBqa2lXeqQKix6qF6xPWgwAuNtXDK0CXD3t5UPY2JpmRy_sXLnuy3OwfIK68uw91CfuxXhz4ZT1G1fkY5t11ZWkJC6FtSkreA5zeJnglMX-1GoRgrHwOw1_BFopYXA_pSGZBrrXaeo9OiMnclg9Qn6IVbgWToB_4Upik6RHD0qExJACcbaMfx9k01zClVhzFD5eJBfw" alt="Masha sipping drink smugly" class="w-full aspect-[3/4] rounded-sm object-cover object-top" loading="lazy" data-stitch-original-src="27a47a409e9f0714===../../uploads/img_4985-dc866b.jpg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-polaroid px-gutter-xs">Unbothered. Hydrated. Iconic.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Surprise #1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">A Little Secret</h3>
+            <p id="silly-secret-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tap below to uncover what I think whenever you send these.</p>
+          </header>
+          <footer>
+            <button type="button" id="silly-secret-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-high text-primary border border-outline-variant font-label text-label-lg transition-transform duration-state-change ease-state-change active:scale-95">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Reveal Note</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- CHAPTER 2: STARLIGHT GALLERY (Pretty Pictures) -->
+      <section id="pretty" class="flex flex-col gap-gutter-lg">
+        <header class="px-page-margin flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">CHAPTER 02 · STARLIGHT GALLERY</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">Simply Effortlessly Beautiful</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Swipe through or tap any portrait—every single one takes my breath away.</p>
+        </header>
+
+        <!-- Centerpiece Moon Feature -->
+        <div class="px-page-margin">
+          <div role="button" tabindex="0" data-photo-index="10" class="photo-card relative rounded-xl overflow-hidden border border-outline-variant shadow-2xl cursor-pointer active:scale-98 transition-transform duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8kBErEP9maY9pzDwFk7Rr6zNzyO-ZIVjTLynCUNwnhhj58nzssAB2mbig88QU9F56xLH1U7DaKGDAFGKPLkolj-qNvfL4UVVfKWKP988vawQxyBx6Xwdtglc3P0ADwTpykn44vDCkBJDWF9KDf64uMJvOAM03VNM_OR7YftVl6_Nf5-T1Vw5iAY_MDBuTb5avueQ79lxmWRz8TUSz1PFgdMY0v21XyJINRpm0VYw0bbaKn-sqna7K2g" alt="Masha in front of glowing moon" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="1bcab00dcdd36202===../../uploads/img_7033-1ac18e.jpg">
+            <div class="absolute inset-x-0 bottom-0 p-gutter-lg bg-gradient-to-t from-surface-dim via-surface-dim/80 to-transparent flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">CENTERPIECE</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">The moon has competition, and she’s standing right in front of it.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Swipeable Gallery Strip -->
+        <div class="flex gap-gutter-md overflow-x-auto no-scrollbar px-page-margin snap-x snap-mandatory">
+          <div role="button" tabindex="0" data-photo-index="11" class="photo-card snap-center shrink-0 w-64 rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBShBIinVVWmiEDJntVil8Ivw6tzPq-t46k1XaqVqwo4V5n5I9npg39GOY6fdU651Ka4AUzdMxRbyPdHhvBqzd7_Rw3lkA0jx3Vsodpm_DdI-UlsI-peXtD4E2lTuaPYl7yq9oPcubYmu6Z-xL8iiKg1DM0OymKFW94zZDbe0NRL3IN3X6EILYChg24RwC_JW7u4o4dvJ3DVSX19DPuqlDcOmSDgDjgC-Hs7tAv45Is6qXVjn-y0o7yvg" alt="Masha holding red roses in pink dress" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="8c244667ed5949ba===../../uploads/img_8867-1e5f46.jpg">
+            <div class="p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Roses for the prettiest girl</p>
+            </div>
+          </div>
+          <div role="button" tabindex="0" data-photo-index="12" class="photo-card snap-center shrink-0 w-64 rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC519q3185TuEpg2DhmWnZC1-NGAcUHGUuLm1CPVsjxytqApdc-RCMFrVp16Bg3UtDhSW1vTcAHXRBRUUDlREStTc9lVWs8pVLdth9J8_FQjuDoIN2jC9hQ9372xr9P5Q_E7jo4IGFHpkPkT7OUmI7N1WIUT72KTbGo6Re1UtW7WPWX-j_2skOGcw0kr7SFD9BpJb8D0Jle6S81UriXp3lZ5xCmwKy0V8OgBxXxFlG8GTkQEBCUpOIIc5w" alt="Masha in brown and gold traditional dress" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="b12bcd086902ef27===../../uploads/img_9064-b8edd7.jpg">
+            <div class="p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Gold embroidery &amp; pure grace</p>
+            </div>
+          </div>
+          <div role="button" tabindex="0" data-photo-index="13" class="photo-card snap-center shrink-0 w-64 rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNQW84ojefwV5X9dPMs5vfX2Vwho1VKpHNZf7pdpqE6xADnkOIK_PFQCg16H6f8ThHGp19q7_U0SrNF-ddHnDZ3NAkBP9NPTrJ8YQhnVZikJ79hnY0B0dXiQt3BOutpcPjSxRFq5GcD-EmwY3A-thZ8iPEjml3bRt_eP8nZz8OCf1NOzlHqQSS3H0caxDK7yQmf74UbrKTtDLmxp1qKKDvye7MO8I7G6Ho5WpXNBIQ8r7B3vDRLQ7-LQM" alt="Masha in white satin blouse" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="f75879f4c2b2f6fa===../../uploads/img_8253-74b0cd.jpg">
+            <div class="p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Golden-hour sunlight on you</p>
+            </div>
+          </div>
+          <div role="button" tabindex="0" data-photo-index="14" class="photo-card snap-center shrink-0 w-64 rounded-xl overflow-hidden bg-surface-container border border-outline-variant flex flex-col cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC64orXRvVK60b3j7thvxQaqiz-fSDluUnGlggHFeHgC0iMl8G-GmFGG7NqdWRXGzIbR0hGU9oWrRAMoLMMEV11F_CSUsgp_StMMabAILByHUxE4iXcCiBYYNEdjGQ8wsf7Lt-eQ1LTl-jjNyRzFFz6GTxg_MdI5KN2TyYuPoa1YbB7Z2KzTKoaXkr9f-dJmVVGBxwzA78xaYN3UHMpOASy1qkEG8fxCZoO8oV8OPWmClmtXru3FQNXwgc" alt="Masha smiling under night trees" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="bcb50ce2f0df3781===../../uploads/img_9099-f4b32e.jpg">
+            <div class="p-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Soft smile under the night trees</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Editorial Portrait Grid (Remaining 5 Pretty Photos) -->
+        <div class="px-page-margin grid grid-cols-2 gap-gutter-md">
+          <div role="button" tabindex="0" data-photo-index="15" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyYp8NYS4z-FMZdP-Zn4SIJfVptd2YdCwmPYKEkcWZhdgpI3DoDO1GIjyLoS52HqYOI6sBQUO7ArK6gaRcJpXtdg8kEDIwEFy4AXs6_swHIgvtpe7vrRjeBqmidFXxIcagn6ZefF4DM7bcDnVc0eZW0El473_u8xbu5A2EZ__Tlc_qZmrMaq3JNDQMb_DtTNyFXNLJ-u7ZlAjZY1_KeqI5wp8qTE7UlV5-pDlmX1wVFXSXTipehJ0jBs4" alt="Masha with white flower in hair" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="f3b0fa5ae9a5a29b===../../uploads/img_8655-06074e.jpg">
+          </div>
+          <div role="button" tabindex="0" data-photo-index="16" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTgxF6pQlS9Rh7xxOrQEhtUmB3wlx0Bcex3aQplmCK3J07K8vEMyj2n05s5orFwmx6VyEUzV-p7qMfW4CbO7rINaLdNGK8dZQnHtu7tt2n1y9vNtp2hIP-enXzT_OpwdCEdrOqZXjKWPvaO9isercymPwAJs99GQfF7HMeYP-lh8LgrDmtPyskBpqrduuqMrV9K0CAsP-fPUfd1r9lkEqQk1OfD7UurKhJbSC2sLvakQy30A-Y0O3vKsM" alt="Masha looking back on evening path" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="dbdea1c77e70b32c===../../uploads/img_8690-f77b9e.jpg">
+          </div>
+          <div role="button" tabindex="0" data-photo-index="17" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoaegjX5_L5E_EQ270VVollZBJ9nkMLi-k0ncl91j5CO9Yhsmh_EJ1w92REE0ypzBTG0ZX997TVQ8VaBT7muQItrd4nbLOatdQOpnRmNC2qU8anf2e1-sJzbSRr5FjFR8ZNHCet9GTBjC1pMuppn4Gcy6Q84iXGR2c9MnvLk_GBoUYpGhJ5_iHxKSNJXRaToUTBlUA55evfZBi5GY1xe6y1Bq793cj3xtifcvWRbDM8wVnXw1t7QuGHnw" alt="Masha sitting on truck tailgate at night" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="19ac3e0a8a58a907===../../uploads/img_8718-f0934a.jpg">
+          </div>
+          <div role="button" tabindex="0" data-photo-index="18" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmv0o1RQMv-gKVb9n1uQ2BKtgB9DS8rp97tknb83O9s4TOCRHDhmMMY1NfmJUPheSjz0igX5SlpI7fmhOGa8u0pFnDGos-DsL2ZD-Md1qZOqExMCSAvq0ie1Oqvkj1urgpFBT6HHTzvUR86A0dsPeEgAspw-D81fIlj1MlLzJhroL7PU0PiFSua8_1I1btAOBRgXaef_OqrPxjwbOFJkN1a40UtT8-vUaMsdRsyc-rlcqFDvT4MODQCnU" alt="Masha side profile in pink headscarf" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="f074c64ea01fd7f8===../../uploads/img_7159-da7b34.jpg">
+          </div>
+          <div role="button" tabindex="0" data-photo-index="19" class="photo-card col-span-2 rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcSqlgki1WrDNwkR-KeqHAmoDRO6xZDGfWSQ8Zf6OsrknoNBBEh84kcQT-0cFj1a96tyx90BekGnitpT8coPqIoefTpNKUdELbRVEBiuK41Sfwvx4E2P8WdQJh5jmHYoDMcmfCqoXKaKmFrTRtwmmTZoEHNns3ZHM2IpOU6AlLfehABJrJdnng9bO-WICZChavExFGjRODa-Ta__V0K513aIs_CYhv4kM7B-E04Tsy0fo-M3NnZbZ2gA" alt="Masha smiling up in headscarf" class="w-full aspect-[4/3] object-cover object-center" loading="lazy" data-stitch-original-src="08a0d60e96276d6d===../../uploads/img_8169-bb5124.jpg">
+          </div>
+        </div>
+
+        <!-- Interactive Compliment Generator -->
+        <div class="px-page-margin">
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">STARLIGHT REMINDER</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </div>
+            <p id="compliment-text" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">You make even the quietest moments feel like a movie scene.</p>
+            <button type="button" id="compliment-btn" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-container-high text-secondary border border-outline-variant font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Another Reason</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: OUR ORBIT (Us Together) -->
+      <section id="us" class="px-page-margin flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">CHAPTER 03 · OUR ORBIT</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">My Favorite Place Is Next to You</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">No matter how many miles sit between us, you are always right here in everything I love.</p>
+        </header>
+
+        <!-- Distance Means Nothing Interactive Card -->
+        <div class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">LONG DISTANCE CHECK</span>
+            <p id="hug-status" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Miles apart · Zero distance in my heart</p>
+          </div>
+          <button type="button" id="hug-btn" aria-label="Send a virtual hug" class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary shadow-lg active:scale-90 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+
+        <!-- Story Memory Cards (All 13 Couple Photos) -->
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Featured Couple Card 1 -->
+          <article role="button" tabindex="0" data-photo-index="20" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="photo-card rounded-xl bg-surface-container border border-outline-variant overflow-hidden shadow-lg cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmOP-AnpDUk0Nw9Ose4bJS_MGRz4PGZ8VlLtqvK-1cuOKPI-tUKokLf_2jYS7FJeraoAlOBB-rddqsyBmqPSVibVnnoO3amlPZDdpL0V57iohDg_PBoxd2P7lpgd5e8uo8taNtbn6urUG6cqZmwQmXfM9pVNI1wfg-0ZsiOV5LfPBFCaxDymnirw5JB8b5WyHNKt-BY0UOubkejDha-PrMDhhdIjDY10hkqor32mtW1NcRMy6viv0XduQ" alt="Looking at each other wearing maroon and black" class="w-full aspect-[4/3] object-cover object-center" loading="lazy" data-stitch-original-src="1d477534577d26fc===../../uploads/img_5127-79ebb2.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">The way you look at me makes everything else disappear.</p>
+            </div>
+          </article>
+
+          <!-- Couple Grid 1 (4 photos) -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div role="button" tabindex="0" data-photo-index="21" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_GuyCwriMSrfp22-gVLE0dGTRR5HvNqSgsdrPIDNKy_hJuSKOG4R87IZiBINoIpSxaynkJo2r7E2Xm91xqwBUjLZ2FQY-34vBtHkKF56Gk9JYElCMeRGOY6WnmSh6RtgosOkihBs8NtlXvBSSvHXoWjVMEgjzCqQmGRUNaANsnB3MB11QFj0Z37NYs3uGnB4JjeQvBBAGldtAwuXibTPesu6Y9GQ69AXGOyW-1BEr71ekUJtBeu3RXw" alt="Smiling together with flower gajray" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="92b3b3925dca875f===../../uploads/img_5125-ba1720.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="22" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2zExLyvvVI6bp5moac87yvC6VKuoRMCacK99ij6W5cwdvu7QUuYRC-p-JHUxGnmbyBZLcDDVW1s7l3F3nyjGQEkBiDfJG3tvXu713A0kOj9eIeZik-2vu9xdYvIEExSc2A4eTL5XEi-_q8-FkuUgHEsjvBC_PuQPinT76OQIIKhyLWBwYd34SE9SZLSPzVl-5r5j4bRucTHdw5sL1kvedCqGOIs_oa9ux7wPg3GNlMY1t-uUj61JWfrk" alt="Car selfie together in sunlight" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="68326c99a6de570a===../../uploads/img_8822-01a560.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="23" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdvl2cD0grfHv8wFNVLey8P26cVA0NPLsG6jRpIXexaQydwku18gtwUYYw3ZdPh5KoWJ_QJP17l51pdmbpdWcJ2q9UpIL8hDAqrzaQhxc1cbaywz-SKsEvFfpoRNY_jdnSV6upcluxKcXytiRRwRvuk5Gh6gSH_5FD1pnj10NpVs6o2rmnhiB9Sh_meQh6etTD0xIHcfGlV95LdN_72_p5WGvKBe7lKcpRLHR1Ym_7i0UiAvGsQvbSlRg" alt="Looking at each other across cafe table" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="b3fc58786f255d24===../../uploads/img_5747-6bde5a.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="24" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAC4CWo-TmFRPUtjPPCUdeH9cbGD_6nEbhGpWphRgz0OIirKcY_0xx4STg-dp3xilqwUypmcG4ZEEdOlVm_hVGxms3b6A1VGtKlL8TqZKDSoZzywK4-V21-SivcF1IDwfVOuhyeUZlTjUlA1jzWsoVNHoi0h3v3kni4cXmFJrtxcx3J0WhF1NgAvT2itT-rJWHG3YvXxgZUvRzvIIozXTzr1VhNL1fS74MJXhSr0gbe9y-C5otJJKr6xH4" alt="Dressed up in black together" class="w-full aspect-[3/4] object-cover object-top" loading="lazy" data-stitch-original-src="22d831d519cfff83===../../uploads/img_6675-715d09.jpg">
+            </div>
+          </div>
+
+          <!-- Featured Couple Card 2: Auditorium -->
+          <article role="button" tabindex="0" data-photo-index="25" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="photo-card rounded-xl bg-surface-container border border-outline-variant overflow-hidden shadow-lg cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1mgUNEtZrzhp69qHq8b8G3sMgU1GzTxJ-qg0H84tNTzbbRk1csN6IkyX6RDGim7W2HlteutoQpzWILGbEToe352UXuoloVS14yuwhfTd-0-B0CWNpVCXpbqzTpzF6XxFtQi_84QO_ob0TOQKO9ubDdpBZF4dKReaSp38541IlG13GaHwdgZGRke7B6rmnEW-VQvumTipHTrzuysOXNJVLhJXjikiIRjZzjFtWQvHBf61L3ar4HJVAx64" alt="Sitting together in empty red auditorium" class="w-full aspect-[4/3] object-cover object-center" loading="lazy" data-stitch-original-src="f2dccbff7b3ecf6c===../../uploads/2af9234f-f924-4fcf-8145-b405cc4ad747-7c9960.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Just the two of us in an empty auditorium.</p>
+            </div>
+          </article>
+
+          <!-- Couple Grid 2 (4 photos) -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div role="button" tabindex="0" data-photo-index="26" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJD8mQmaxwE6M-_Nmp_xOpye3TiK8souTzxLSvV37jRLs4bVqPsL9QdZBWzQON30gy9TVIo5nHtAB4jy4jb0kiiAjtvnkZ0XuNX85ZcFLBygRUxTxDP5O5ESjzmZuImfJ70uHQ-9KuqZ73Kq9LVuRrmQmn4qXDYSSBFZPFuVIFzw5yaQBR19ODS6tFvmhmk65xgrd9Hzv_qKvP967KBAEhYePCBnub5q6q6XAUkjn0c2Dt_hPzGJqx1A" alt="Mirror selfie in black and denim" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="cc6b18fb3ab2b46b===../../uploads/img_6259-0fd545.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="27" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiwN0tjTgErEluJnJ0sHfhg7OMFM7-1ZAN8LGd6K3RiWAJuplxfAek0YBgGO-bqnrlbPptWOs60a-sP0rJ4oLtma2C1ezB5UvIjcqI9Dc-93PZkoe_0gk4qFwWKZGJtT_iwjs2nxeSPQByiq05ncYpeedYPtnkN3wzZNr3Yg13kLhaEPtBlMcpXhPP9a0k2Xuv2tDA4YNdI_6TIYYs0X0cB07SGkMHlpPYPLPo8vfqMmVepTpxxq1pJYg" alt="Mirror selfie in teal and charcoal" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="f143a004480b98bf===../../uploads/img_3180-6498c7.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="28" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6xYBvxDR6jiWF1sE50GVTPOK9QHaJrMCw6ALgRYpNn4brVat3FcsiF4mm9_CsLo6d4TKPQSsoQH-cjtuiL44veGALv6OqeBvjjhYuIXpPrypNi2zWDMJPq_V8Bu_nX0ysF6IllEFbjwk6dtYaSoHrVN2X2OVI6gP6RZi1O3iOUaAvzsRToP54148LRGrHbE2hLtMK_UZpTfotXJzVxqd_xITKD0BCN6taJr6fYxK1-UlPbMpAxpnzIw" alt="Nighttime garden selfie together" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="e70011d0173cbb4f===../../uploads/img_8711-25ca88.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="29" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-iBhYHEyd6NCcMq4Q_EzR4ObdW5akD4TtmyvWS9dWwpV9NIMR8NOvC91gAce6DcQq6xkMBz0Gioi0ntcHD8sGGyFGWFF5d3sXhY1T2Fh86CnOQOxXXN921zjJHevMT6Z5FTyYJ_QBQFdTrXUBKkaiarE98WdOxmPh14DUc_BI2B7-jTbJHg_VHibmCpP7nCNGytYWH_zrbzBBUEvNLrQZo5IsqRaQAUMRSbSXe1POiDYhiCTabttG4w8" alt="Heads together under night sky" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="b1e085584bd04125===../../uploads/img_8696-415bbb.jpg">
+            </div>
+          </div>
+
+          <!-- Couple Grid 3 (2 photos: Forehead & Shadow Heart) -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div role="button" tabindex="0" data-photo-index="30" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFt_RsoF05VpvmBVBumE7HlvGRfUTtFihvxC-pZSKfaG-VlsuSn_w7olwurSz0KsSpSPFoDUt-5r4AvataOKnuDImXVcAPvvEVyK1scJGjacbT9Bjr1f-RIM56_G-wzj-3Xl4r-5EfGjQExAxiO0Zw_8bZ307SLlbBglRJufVSr2ssVeqf9PblKws6BLDb-EWHlnFxqWSokFsRBjo0fvb30HrHqlT02wELEWKUsIvP86T4Ixfl_dd0G1k" alt="Forehead to forehead in car" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="04fd4cd75dd5e8cf===../../uploads/img_5701-bd923c.jpg">
+            </div>
+            <div role="button" tabindex="0" data-photo-index="31" class="photo-card rounded-lg overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFLlQX94zsWJXoWHjbA_1aW55HZFg0lVzg2iXbvQs7AV1OmExBIHFl_flDetehy4upTzXVTVQqsOUb0hUy_fWrjhOLIohMG37k_YoAXzV3Ukaxf6eiNigB3Tf85NHVhFM9jRftTPstCZu-Y-iQhne0DEqzbuYkTafdGVlGzLF1stzc4MbIZBoYvrdMoo8YkhvC2nRhbkNIeYN21KXiQzIbWDgsFHxxGXYCJqb6PXrMnonVdEQks36c-oo" alt="Shadows making a heart in sand" class="w-full aspect-[3/4] object-cover object-center" loading="lazy" data-stitch-original-src="d0c7969d621b1add===../../uploads/img_6057-5ce8d1.jpg">
+            </div>
+          </div>
+
+          <!-- Emotional Finale: Shawl Hug -->
+          <article role="button" tabindex="0" data-photo-index="32" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="photo-card rounded-xl bg-surface-container border border-outline-variant overflow-hidden shadow-xl cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADKm3wcshn8GGUVRFNuObDid8w0nBjhglBNYSqW8DsYLUf1I2ZqQA5pPl7IWBSjQR5VR7lTRXXZOJN01g69CZtovipjNp17xT6HFBUHo_Qq_gSwxowGf0lbGXERBMO8E8waDtR7i2FdTENQTBJS_MFY-L4CQiy3iDU8JIFIOFX0IB5yYqcrJyDDLbWnxGmSafsi2oLzsXVncVmBW9CnLBP8_wmRvKNo-lY7LfqZ_kgZHndYf4Z8_Tt3uA" alt="Wrapped together in a black shawl at golden hour" class="w-full aspect-[4/3] object-cover object-center" loading="lazy" data-stitch-original-src="285d4f75f3f24988===../../uploads/img_3569-25cf5c.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">MY FAVORITE MEMORY</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wrapped in my shawl, right where you belong.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FINALE: BIRTHDAY LETTER ENVELOPE -->
+      <section id="letter" class="px-page-margin pb-gutter-lg">
+        <article class="rounded-xl bg-surface-container-high border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md shadow-2xl">
+          <span class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mail</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">ONE LAST THING</span>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">A Letter for Your Birthday</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Whenever you miss me, or just want a reminder of how loved you are, open this.</p>
+          </div>
+          <button type="button" id="open-letter-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg">Open Your Birthday Letter</span>
+          </button>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Floating Touch Navigation -->
+    <nav aria-label="Universe chapters" class="fixed bottom-4 inset-x-4 z-30 max-w-md mx-auto rounded-full bg-surface-container-highest/95 border border-outline-variant px-gutter-sm py-2 shadow-2xl flex items-center justify-around">
+      <a href="#intro" class="px-3 py-2 rounded-full font-label text-label-sm text-on-surface hover:text-primary transition-colors">Intro</a>
+      <a href="#silly" class="px-3 py-2 rounded-full font-label text-label-sm text-on-surface hover:text-primary transition-colors">Silly</a>
+      <a href="#pretty" class="px-3 py-2 rounded-full font-label text-label-sm text-on-surface hover:text-primary transition-colors">Pretty</a>
+      <a href="#us" class="px-3 py-2 rounded-full font-label text-label-sm text-on-surface hover:text-primary transition-colors">Us</a>
+      <a href="#letter" class="px-3 py-2 rounded-full font-label text-label-sm text-secondary hover:text-primary transition-colors">Letter</a>
+    </nav>
+
+    <!-- Full-Screen Photo Lightbox Modal -->
+    <dialog id="photo-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="photo-modal-title" class="w-full max-w-md rounded-xl bg-surface-container text-on-surface border border-outline-variant p-gutter-md shadow-2xl m-auto">
+      <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+        <span id="photo-modal-title" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">MEMORY</span>
+        <button type="button" id="close-photo-modal" aria-label="Close photo" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-gutter-md">
+        <img id="photo-modal-img" src alt class="w-full max-h-[530px] object-contain rounded-lg bg-surface-dim" data-stitch-vh="max-h-[530px]===max-h-[60vh]">
+        <p id="photo-modal-caption" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-center"></p>
+      </div>
+      <footer class="flex items-center justify-between gap-gutter-sm mt-gutter-md">
+        <button type="button" id="prev-photo-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-lg">Prev</span>
+        </button>
+        <span id="photo-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">1 / 33</span>
+        <button type="button" id="next-photo-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Next</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Birthday Letter Modal -->
+    <dialog id="letter-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="letter-modal-title" class="w-full max-w-md rounded-xl bg-surface-container text-on-surface border border-outline-variant p-gutter-lg shadow-2xl m-auto">
+      <header class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+        <h2 id="letter-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Happy Birthday, Masha</h2>
+        <button type="button" id="close-letter-modal" aria-label="Close letter" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Happy Birthday to the girl who owns my favorite laughs, my favorite quiet moments, and my whole heart.</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Being far apart isn’t always easy, but loving you is the easiest thing I’ve ever done. Thank you for being your silly, radiant, unforgettable self—and for letting me be part of your world.</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary text-pretty">No matter the distance, you are my whole little universe. Always.</p>
+      </div>
+      <footer class="flex justify-end">
+        <button type="button" id="letter-done-btn" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Keep Exploring</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="fb9b3d8020362dec===../../uploads/img_8927-8e075f.jpg|||506fe4d8d40b6bd2===../../uploads/img_9225-78a9cd.jpg|||2649f2eb8b835dcc===../../uploads/img_9240-099c27.png|||e517873817c91f6b===../../uploads/img_9241-8b4544.jpg|||6558c1b735c43ab3===../../uploads/img_6939-5d84f2.jpg|||809f3e44acd2681b===../../uploads/img_6990-b6d3a4.jpg|||a46210bc9421ef23===../../uploads/img_8539-c6e9e2.jpg|||7e5be0027b67b7cf===../../uploads/img_4957-3ab93e.jpg|||e6156e47966f2089===../../uploads/img_4510-5d5fa1.jpg|||27a47a409e9f0714===../../uploads/img_4985-dc866b.jpg|||1bcab00dcdd36202===../../uploads/img_7033-1ac18e.jpg|||8c244667ed5949ba===../../uploads/img_8867-1e5f46.jpg|||b12bcd086902ef27===../../uploads/img_9064-b8edd7.jpg|||f75879f4c2b2f6fa===../../uploads/img_8253-74b0cd.jpg|||bcb50ce2f0df3781===../../uploads/img_9099-f4b32e.jpg|||f3b0fa5ae9a5a29b===../../uploads/img_8655-06074e.jpg|||dbdea1c77e70b32c===../../uploads/img_8690-f77b9e.jpg|||19ac3e0a8a58a907===../../uploads/img_8718-f0934a.jpg|||f074c64ea01fd7f8===../../uploads/img_7159-da7b34.jpg|||08a0d60e96276d6d===../../uploads/img_8169-bb5124.jpg|||1d477534577d26fc===../../uploads/img_5127-79ebb2.jpg|||92b3b3925dca875f===../../uploads/img_5125-ba1720.jpg|||68326c99a6de570a===../../uploads/img_8822-01a560.jpg|||b3fc58786f255d24===../../uploads/img_5747-6bde5a.jpg|||22d831d519cfff83===../../uploads/img_6675-715d09.jpg|||f2dccbff7b3ecf6c===../../uploads/2af9234f-f924-4fcf-8145-b405cc4ad747-7c9960.jpg|||cc6b18fb3ab2b46b===../../uploads/img_6259-0fd545.jpg|||f143a004480b98bf===../../uploads/img_3180-6498c7.jpg|||e70011d0173cbb4f===../../uploads/img_8711-25ca88.jpg|||b1e085584bd04125===../../uploads/img_8696-415bbb.jpg|||04fd4cd75dd5e8cf===../../uploads/img_5701-bd923c.jpg|||d0c7969d621b1add===../../uploads/img_6057-5ce8d1.jpg|||285d4f75f3f24988===../../uploads/img_3569-25cf5c.jpg">
+    (function () {
+      var photos = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBEECF412y8RcsJZRDlr51q6vhMD5xbDDf0Qt1_1J7nRsZqlh7s1jYN6q50dBdhgET1PGxcgMdqt43ZWOsDKD_-YGfdMPdWDyjAedb08TPofhECz3xrxBJMgYLXXV8dCrlwXPKo20MTwBzORyIR597y3PDVvaEkjxs0qtk22wdE0excgFvRG3REQo9kVk-_tpRRV2j5khA_m7KOUPXS2zM-KhTalnBoRrOkATSsEl2yBxLNfJHQ6eIXdDc', chapter: 'SILLY SCRAPBOOK', caption: 'Squishing your own cheeks just to make me laugh.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD6_qY6cT89ZLlTIcUfUba9LWT2obr_0lZXdwKKZp2i0mEPQjTf_l4P3YVlZw1bppPrWIKb23_xDjy247-0Lc85COYyvSSIe_fdTEaxPq4aOzkiIIDHEMfGR9e78ecThH77HPkdkWD_jO6nLYcBYK8FKIw1GWt207thZ03D9MzBsqoFUVW5d3AO078QLVM9_3Xfum76hqD2ZZ191qTdD05Z6Qfcbv5BJiXb09JmDmlHACrkEFpp6g9PadU', chapter: 'SILLY SCRAPBOOK', caption: 'Misty morning + cozy hoodie + maximum sass.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCT8-FWlAenlO8-9sDZzGmuYvnyNRAe_8J7RyPCx99FQm586fhvBh0vpGt3p7V5zR3rmLP4jhOuB8UJwDCTMAZwI9EbXAF2ke3-mn17wbxC18JN_wTtCSZaOoXF8W4ggbCaZPQ1kGv8XO2cTj2gaAj2g3uG_61Udjjf7J94xA3Ao5H55AlpMU8UJB20RwJHy0ktFvrUDe2ni80Qc4Or7RnUQM2DOpbhNvUPIWQ1JpdzK8YF6-OqNsiPuqM', chapter: 'SILLY SCRAPBOOK', caption: 'That sneaky little car-selfie smile.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBcbael3npM5odY-ez107rO5MvbFfheracJ0oyhSOEzKMVFJfhZlVG3u43c347-csko_HFhPXkKd9HZaod3_Ts9tmliVeiIpV051lfBlYkrzAW3jpp5div_m9Oz_YaO3xD7uAT2rebGDFnoOsJHVV_xIDIjxXxL9IvMBvpGpj8NTAnCkNRvloGcGLiNkieoMySOgKo0wE9EP0ahTcQBV4EbcriGEEVUk8qJzrtGR4Y1nCzvLcAUokkg61k', chapter: 'SILLY SCRAPBOOK', caption: 'Sideways car-window daydream with floating hearts.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAY77525hkPZPj6ux4BB_Sd2WjzUe3nRKadsSqo6Gc2urzQwqJ9FX_7cZMLUUjGc_MsxLDVPHj4OozQYzR05-SK0I-Z7FDVrLq0jNXLABgqd6Ky7ggZQjgFadCFxLiVDOmbqkJGr0z3DUKRgX_5QuwaL4imqA23nNB9o86PZif6We8BJQEhtbBygHqz_H4aQ2FYjciI93IKUfAgRsCQ2dqU3_GP7j70I7bRQRxwdAksW5vureMcxXs_wA', chapter: 'SILLY SCRAPBOOK', caption: 'The legendary braids & goatee era. Iconic.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCjBRacM0RP2Ax1Gy9Bayp2K3BoZzRoNTOqZNF8OmCwb_DeKoGZL9laP0CWF87IWw0QRC_LCHKEAYEJaNdOP9aafpweHG9pF_AMSo8aClfBnmJ-2sIREfKyUc1_JtWpiElVM5FoZ63x9QObeTl2jrRCZuONGUjoIoESJAKTA_j1mhvNN_LukEuBj6nE6r9pgqEEMUZ-oZOXwAANF0W9HuKpsZw1yOrnxNfl6eAOkmsqp3-EWT0lfXlw-w', chapter: 'SILLY SCRAPBOOK', caption: 'Biggest grin in front of a wall of stars.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDoHCbTCHDPsPDbst5J39NpqISrY3FLd8fyeXy9Vy00HSS_FgPu0_mInuuYmsty4Z8eG-7t4bdziV-laQFw8plAMqb6ccC0-UuXds-jNP9zrA1L87dF_bmuSaY2CS23aZqJrEN75Dxk9lPJaly0TXmmvBaWcpQinQJM92xtmwucBokd3Ngt-vPM3OZqnsH-kr8M7DKllZ8TCk0DTBHkofiVkiqh44_Jlp8uwYQb1qrJeqdip3zkySpdFXo', chapter: 'SILLY SCRAPBOOK', caption: 'Caught mid-sip with zero regrets.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB0wsjNVScQXx3Iq21HA47GsXJTaRfmJBXlyvvBX3QgfsoeGRCaAk4zSU6cmT1kqZt3oq6qJjHTeL_U1R-aAiyEYULM3lxnW3MEl6N1Xm8wLoJkDqWoA6EWhZsN21mFCRisKFn-MEKg0e08FgidRoPdxw96kE4YthKfIrpIMIwN2z7UmQ82LbfFC0OPuREGhfAPbexLsQ-6K-yMxgeWQoJNLc7A149FiBQg6Y6y-6sFUc-HijWX4Y2X2Q', chapter: 'SILLY SCRAPBOOK', caption: '0.5x camera angle and somehow still adorable.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD9DMEDS50Xtvo45TMBgPyUFLThpAAB_OBexn2s1gAmo-G1IfU3fuYVPFmTDR8Md_ogMESErvq7imtgIGpUMdHang7kOS-UBQUcQyWF5xEzQU13yeRwGo5Vdt51FqRvqzCzKseTOgVDH_xWOpiI_OFP_KT0sxwN1-i6AxRgZCA5vO8txA6jSnhuo5Pwkq0G9_1B6KaQ68MrRsW4Z-_F4Zked8TMRglf4Ux7yE8u89PEy8nNQu46SBoPwtA', chapter: 'SILLY SCRAPBOOK', caption: 'Alien mode activated (head pats required).' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCpB3X7UnT4eSS5iI0UZMyKFWPkn_L8tgWWtC6Pjk-s2_yXNrLkBqa2lXeqQKix6qF6xPWgwAuNtXDK0CXD3t5UPY2JpmRy_sXLnuy3OwfIK68uw91CfuxXhz4ZT1G1fkY5t11ZWkJC6FtSkreA5zeJnglMX-1GoRgrHwOw1_BFopYXA_pSGZBrrXaeo9OiMnclg9Qn6IVbgWToB_4Upik6RHD0qExJACcbaMfx9k01zClVhzFD5eJBfw', chapter: 'SILLY SCRAPBOOK', caption: 'Unbothered. Hydrated. Main character.' },
+
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC8kBErEP9maY9pzDwFk7Rr6zNzyO-ZIVjTLynCUNwnhhj58nzssAB2mbig88QU9F56xLH1U7DaKGDAFGKPLkolj-qNvfL4UVVfKWKP988vawQxyBx6Xwdtglc3P0ADwTpykn44vDCkBJDWF9KDf64uMJvOAM03VNM_OR7YftVl6_Nf5-T1Vw5iAY_MDBuTb5avueQ79lxmWRz8TUSz1PFgdMY0v21XyJINRpm0VYw0bbaKn-sqna7K2g', chapter: 'STARLIGHT GALLERY', caption: 'The moon has competition, and she’s standing right in front of it.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBShBIinVVWmiEDJntVil8Ivw6tzPq-t46k1XaqVqwo4V5n5I9npg39GOY6fdU651Ka4AUzdMxRbyPdHhvBqzd7_Rw3lkA0jx3Vsodpm_DdI-UlsI-peXtD4E2lTuaPYl7yq9oPcubYmu6Z-xL8iiKg1DM0OymKFW94zZDbe0NRL3IN3X6EILYChg24RwC_JW7u4o4dvJ3DVSX19DPuqlDcOmSDgDjgC-Hs7tAv45Is6qXVjn-y0o7yvg', chapter: 'STARLIGHT GALLERY', caption: 'Roses for the prettiest girl in the room.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC519q3185TuEpg2DhmWnZC1-NGAcUHGUuLm1CPVsjxytqApdc-RCMFrVp16Bg3UtDhSW1vTcAHXRBRUUDlREStTc9lVWs8pVLdth9J8_FQjuDoIN2jC9hQ9372xr9P5Q_E7jo4IGFHpkPkT7OUmI7N1WIUT72KTbGo6Re1UtW7WPWX-j_2skOGcw0kr7SFD9BpJb8D0Jle6S81UriXp3lZ5xCmwKy0V8OgBxXxFlG8GTkQEBCUpOIIc5w', chapter: 'STARLIGHT GALLERY', caption: 'Gold embroidery & pure grace.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCNQW84ojefwV5X9dPMs5vfX2Vwho1VKpHNZf7pdpqE6xADnkOIK_PFQCg16H6f8ThHGp19q7_U0SrNF-ddHnDZ3NAkBP9NPTrJ8YQhnVZikJ79hnY0B0dXiQt3BOutpcPjSxRFq5GcD-EmwY3A-thZ8iPEjml3bRt_eP8nZz8OCf1NOzlHqQSS3H0caxDK7yQmf74UbrKTtDLmxp1qKKDvye7MO8I7G6Ho5WpXNBIQ8r7B3vDRLQ7-LQM', chapter: 'STARLIGHT GALLERY', caption: 'Golden-hour sunlight & that pearl collar.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC64orXRvVK60b3j7thvxQaqiz-fSDluUnGlggHFeHgC0iMl8G-GmFGG7NqdWRXGzIbR0hGU9oWrRAMoLMMEV11F_CSUsgp_StMMabAILByHUxE4iXcCiBYYNEdjGQ8wsf7Lt-eQ1LTl-jjNyRzFFz6GTxg_MdI5KN2TyYuPoa1YbB7Z2KzTKoaXkr9f-dJmVVGBxwzA78xaYN3UHMpOASy1qkEG8fxCZoO8oV8OPWmClmtXru3FQNXwgc', chapter: 'STARLIGHT GALLERY', caption: 'Soft smile under the night trees.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAyYp8NYS4z-FMZdP-Zn4SIJfVptd2YdCwmPYKEkcWZhdgpI3DoDO1GIjyLoS52HqYOI6sBQUO7ArK6gaRcJpXtdg8kEDIwEFy4AXs6_swHIgvtpe7vrRjeBqmidFXxIcagn6ZefF4DM7bcDnVc0eZW0El473_u8xbu5A2EZ__Tlc_qZmrMaq3JNDQMb_DtTNyFXNLJ-u7ZlAjZY1_KeqI5wp8qTE7UlV5-pDlmX1wVFXSXTipehJ0jBs4', chapter: 'STARLIGHT GALLERY', caption: 'A little white flower tucked in your hair.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDTgxF6pQlS9Rh7xxOrQEhtUmB3wlx0Bcex3aQplmCK3J07K8vEMyj2n05s5orFwmx6VyEUzV-p7qMfW4CbO7rINaLdNGK8dZQnHtu7tt2n1y9vNtp2hIP-enXzT_OpwdCEdrOqZXjKWPvaO9isercymPwAJs99GQfF7HMeYP-lh8LgrDmtPyskBpqrduuqMrV9K0CAsP-fPUfd1r9lkEqQk1OfD7UurKhJbSC2sLvakQy30A-Y0O3vKsM', chapter: 'STARLIGHT GALLERY', caption: 'Looking back on an evening walk.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCoaegjX5_L5E_EQ270VVollZBJ9nkMLi-k0ncl91j5CO9Yhsmh_EJ1w92REE0ypzBTG0ZX997TVQ8VaBT7muQItrd4nbLOatdQOpnRmNC2qU8anf2e1-sJzbSRr5FjFR8ZNHCet9GTBjC1pMuppn4Gcy6Q84iXGR2c9MnvLk_GBoUYpGhJ5_iHxKSNJXRaToUTBlUA55evfZBi5GY1xe6y1Bq793cj3xtifcvWRbDM8wVnXw1t7QuGHnw', chapter: 'STARLIGHT GALLERY', caption: 'Starry night, black & white floral.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCmv0o1RQMv-gKVb9n1uQ2BKtgB9DS8rp97tknb83O9s4TOCRHDhmMMY1NfmJUPheSjz0igX5SlpI7fmhOGa8u0pFnDGos-DsL2ZD-Md1qZOqExMCSAvq0ie1Oqvkj1urgpFBT6HHTzvUR86A0dsPeEgAspw-D81fIlj1MlLzJhroL7PU0PiFSua8_1I1btAOBRgXaef_OqrPxjwbOFJkN1a40UtT8-vUaMsdRsyc-rlcqFDvT4MODQCnU', chapter: 'STARLIGHT GALLERY', caption: 'Jhumkas, pink scarf, and quiet car-ride thoughts.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBcSqlgki1WrDNwkR-KeqHAmoDRO6xZDGfWSQ8Zf6OsrknoNBBEh84kcQT-0cFj1a96tyx90BekGnitpT8coPqIoefTpNKUdELbRVEBiuK41Sfwvx4E2P8WdQJh5jmHYoDMcmfCqoXKaKmFrTRtwmmTZoEHNns3ZHM2IpOU6AlLfehABJrJdnng9bO-WICZChavExFGjRODa-Ta__V0K513aIs_CYhv4kM7B-E04Tsy0fo-M3NnZbZ2gA', chapter: 'STARLIGHT GALLERY', caption: 'That playful sparkle in your eyes.' },
+
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAmOP-AnpDUk0Nw9Ose4bJS_MGRz4PGZ8VlLtqvK-1cuOKPI-tUKokLf_2jYS7FJeraoAlOBB-rddqsyBmqPSVibVnnoO3amlPZDdpL0V57iohDg_PBoxd2P7lpgd5e8uo8taNtbn6urUG6cqZmwQmXfM9pVNI1wfg-0ZsiOV5LfPBFCaxDymnirw5JB8b5WyHNKt-BY0UOubkejDha-PrMDhhdIjDY10hkqor32mtW1NcRMy6viv0XduQ', chapter: 'OUR ORBIT', caption: 'The way you look at me makes everything else disappear.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrA_GuyCwriMSrfp22-gVLE0dGTRR5HvNqSgsdrPIDNKy_hJuSKOG4R87IZiBINoIpSxaynkJo2r7E2Xm91xqwBUjLZ2FQY-34vBtHkKF56Gk9JYElCMeRGOY6WnmSh6RtgosOkihBs8NtlXvBSSvHXoWjVMEgjzCqQmGRUNaANsnB3MB11QFj0Z37NYs3uGnB4JjeQvBBAGldtAwuXibTPesu6Y9GQ69AXGOyW-1BEr71ekUJtBeu3RXw', chapter: 'OUR ORBIT', caption: 'Gajray, smiles, and my favorite place to be.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC2zExLyvvVI6bp5moac87yvC6VKuoRMCacK99ij6W5cwdvu7QUuYRC-p-JHUxGnmbyBZLcDDVW1s7l3F3nyjGQEkBiDfJG3tvXu713A0kOj9eIeZik-2vu9xdYvIEExSc2A4eTL5XEi-_q8-FkuUgHEsjvBC_PuQPinT76OQIIKhyLWBwYd34SE9SZLSPzVl-5r5j4bRucTHdw5sL1kvedCqGOIs_oa9ux7wPg3GNlMY1t-uUj61JWfrk', chapter: 'OUR ORBIT', caption: 'Sunlit car rides & your little boops.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCdvl2cD0grfHv8wFNVLey8P26cVA0NPLsG6jRpIXexaQydwku18gtwUYYw3ZdPh5KoWJ_QJP17l51pdmbpdWcJ2q9UpIL8hDAqrzaQhxc1cbaywz-SKsEvFfpoRNY_jdnSV6upcluxKcXytiRRwRvuk5Gh6gSH_5FD1pnj10NpVs6o2rmnhiB9Sh_meQh6etTD0xIHcfGlV95LdN_72_p5WGvKBe7lKcpRLHR1Ym_7i0UiAvGsQvbSlRg', chapter: 'OUR ORBIT', caption: 'Across the table, still my favorite view.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAC4CWo-TmFRPUtjPPCUdeH9cbGD_6nEbhGpWphRgz0OIirKcY_0xx4STg-dp3xilqwUypmcG4ZEEdOlVm_hVGxms3b6A1VGtKlL8TqZKDSoZzywK4-V21-SivcF1IDwfVOuhyeUZlTjUlA1jzWsoVNHoi0h3v3kni4cXmFJrtxcx3J0WhF1NgAvT2itT-rJWHG3YvXxgZUvRzvIIozXTzr1VhNL1fS74MJXhSr0gbe9y-C5otJJKr6xH4', chapter: 'OUR ORBIT', caption: 'Dressed up in black, matching without even trying.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrA1mgUNEtZrzhp69qHq8b8G3sMgU1GzTxJ-qg0H84tNTzbbRk1csN6IkyX6RDGim7W2HlteutoQpzWILGbEToe352UXuoloVS14yuwhfTd-0-B0CWNpVCXpbqzTpzF6XxFtQi_84QO_ob0TOQKO9ubDdpBZF4dKReaSp38541IlG13GaHwdgZGRke7B6rmnEW-VQvumTipHTrzuysOXNJVLhJXjikiIRjZzjFtWQvHBf61L3ar4HJVAx64', chapter: 'OUR ORBIT', caption: 'Just the two of us in an empty auditorium.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCJD8mQmaxwE6M-_Nmp_xOpye3TiK8souTzxLSvV37jRLs4bVqPsL9QdZBWzQON30gy9TVIo5nHtAB4jy4jb0kiiAjtvnkZ0XuNX85ZcFLBygRUxTxDP5O5ESjzmZuImfJ70uHQ-9KuqZ73Kq9LVuRrmQmn4qXDYSSBFZPFuVIFzw5yaQBR19ODS6tFvmhmk65xgrd9Hzv_qKvP967KBAEhYePCBnub5q6q6XAUkjn0c2Dt_hPzGJqx1A', chapter: 'OUR ORBIT', caption: 'Mirror check: you looking at me like that.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAiwN0tjTgErEluJnJ0sHfhg7OMFM7-1ZAN8LGd6K3RiWAJuplxfAek0YBgGO-bqnrlbPptWOs60a-sP0rJ4oLtma2C1ezB5UvIjcqI9Dc-93PZkoe_0gk4qFwWKZGJtT_iwjs2nxeSPQByiq05ncYpeedYPtnkN3wzZNr3Yg13kLhaEPtBlMcpXhPP9a0k2Xuv2tDA4YNdI_6TIYYs0X0cB07SGkMHlpPYPLPo8vfqMmVepTpxxq1pJYg', chapter: 'OUR ORBIT', caption: 'Every mirror selfie with you is a keepsake.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD6xYBvxDR6jiWF1sE50GVTPOK9QHaJrMCw6ALgRYpNn4brVat3FcsiF4mm9_CsLo6d4TKPQSsoQH-cjtuiL44veGALv6OqeBvjjhYuIXpPrypNi2zWDMJPq_V8Bu_nX0ysF6IllEFbjwk6dtYaSoHrVN2X2OVI6gP6RZi1O3iOUaAvzsRToP54148LRGrHbE2hLtMK_UZpTfotXJzVxqd_xITKD0BCN6taJr6fYxK1-UlPbMpAxpnzIw', chapter: 'OUR ORBIT', caption: 'Night garden talks I never want to end.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB-iBhYHEyd6NCcMq4Q_EzR4ObdW5akD4TtmyvWS9dWwpV9NIMR8NOvC91gAce6DcQq6xkMBz0Gioi0ntcHD8sGGyFGWFF5d3sXhY1T2Fh86CnOQOxXXN921zjJHevMT6Z5FTyYJ_QBQFdTrXUBKkaiarE98WdOxmPh14DUc_BI2B7-jTbJHg_VHibmCpP7nCNGytYWH_zrbzBBUEvNLrQZo5IsqRaQAUMRSbSXe1POiDYhiCTabttG4w8', chapter: 'OUR ORBIT', caption: 'Heads together under the night sky.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCFt_RsoF05VpvmBVBumE7HlvGRfUTtFihvxC-pZSKfaG-VlsuSn_w7olwurSz0KsSpSPFoDUt-5r4AvataOKnuDImXVcAPvvEVyK1scJGjacbT9Bjr1f-RIM56_G-wzj-3Xl4r-5EfGjQExAxiO0Zw_8bZ307SLlbBglRJufVSr2ssVeqf9PblKws6BLDb-EWHlnFxqWSokFsRBjo0fvb30HrHqlT02wELEWKUsIvP86T4Ixfl_dd0G1k', chapter: 'OUR ORBIT', caption: 'Forehead to forehead, miles don’t stand a chance.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBFLlQX94zsWJXoWHjbA_1aW55HZFg0lVzg2iXbvQs7AV1OmExBIHFl_flDetehy4upTzXVTVQqsOUb0hUy_fWrjhOLIohMG37k_YoAXzV3Ukaxf6eiNigB3Tf85NHVhFM9jRftTPstCZu-Y-iQhne0DEqzbuYkTafdGVlGzLF1stzc4MbIZBoYvrdMoo8YkhvC2nRhbkNIeYN21KXiQzIbWDgsFHxxGXYCJqb6PXrMnonVdEQks36c-oo', chapter: 'OUR ORBIT', caption: 'Even our shadows know how to make a heart.' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrADKm3wcshn8GGUVRFNuObDid8w0nBjhglBNYSqW8DsYLUf1I2ZqQA5pPl7IWBSjQR5VR7lTRXXZOJN01g69CZtovipjNp17xT6HFBUHo_Qq_gSwxowGf0lbGXERBMO8E8waDtR7i2FdTENQTBJS_MFY-L4CQiy3iDU8JIFIOFX0IB5yYqcrJyDDLbWnxGmSafsi2oLzsXVncVmBW9CnLBP8_wmRvKNo-lY7LfqZ_kgZHndYf4Z8_Tt3uA', chapter: 'OUR ORBIT', caption: 'Wrapped in my shawl, right where you belong.' }
+      ];
+
+      var currentIdx = 0;
+      var modal = document.getElementById('photo-modal');
+      var modalImg = document.getElementById('photo-modal-img');
+      var modalTitle = document.getElementById('photo-modal-title');
+      var modalCaption = document.getElementById('photo-modal-caption');
+      var counterEl = document.getElementById('photo-counter');
+
+      function showPhoto(index) {
+        currentIdx = (index + photos.length) % photos.length;
+        var item = photos[currentIdx];
+        modalImg.src = item.src;
+        modalImg.alt = item.caption;
+        modalTitle.textContent = item.chapter;
+        modalCaption.textContent = item.caption;
+        counterEl.textContent = (currentIdx + 1) + ' / ' + photos.length;
+        if (!modal.open) modal.showModal();
+      }
+
+      document.querySelectorAll('.photo-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var idx = parseInt(card.getAttribute('data-photo-index'), 10);
+          if (!isNaN(idx)) showPhoto(idx);
+        });
+      });
+
+      document.getElementById('prev-photo-btn').addEventListener('click', function () { showPhoto(currentIdx - 1); });
+      document.getElementById('next-photo-btn').addEventListener('click', function () { showPhoto(currentIdx + 1); });
+      document.getElementById('close-photo-modal').addEventListener('click', function () { modal.close(); });
+
+      var sillyBtn = document.getElementById('silly-secret-btn');
+      var sillyText = document.getElementById('silly-secret-text');
+      sillyBtn.addEventListener('click', function () {
+        sillyText.textContent = 'Even when you pull the weirdest 0.5x faces, you are still my favorite person in the entire world.';
+      });
+
+      var compliments = [
+        'You make even the quietest moments feel like a movie scene.',
+        'Your smile is literally my favorite notification of the day.',
+        'Somehow you look breathtaking whether you are dressed up or in a hoodie.',
+        'Every time I look at you, I fall for you all over again.'
+      ];
+      var compIdx = 0;
+      document.getElementById('compliment-btn').addEventListener('click', function () {
+        compIdx = (compIdx + 1) % compliments.length;
+        document.getElementById('compliment-text').textContent = compliments[compIdx];
+      });
+
+      var hugs = 0;
+      document.getElementById('hug-btn').addEventListener('click', function () {
+        hugs += 1;
+        document.getElementById('hug-status').textContent = 'Virtual hug #' + hugs + ' sent across the miles!';
+      });
+
+      var letterModal = document.getElementById('letter-modal');
+      document.getElementById('open-letter-btn').addEventListener('click', function () { letterModal.showModal(); });
+      document.getElementById('close-letter-modal').addEventListener('click', function () { letterModal.close(); });
+      document.getElementById('letter-done-btn').addEventListener('click', function () { letterModal.close(); });
+
+      document.getElementById('wish-header-btn').addEventListener('click', function () {
+        document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+
+</body></html>
